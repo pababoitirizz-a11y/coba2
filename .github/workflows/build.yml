@@ -13,10 +13,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: unzip -q NexusGameBoosteer.zip
+      - run: unzip -q NexusGameBoosteer.zip -d proj
       - run: gradle assembleDebug
-        working-directory: NexusGameBoosteer
+        working-directory: proj/NexusGameBooster
       - uses: actions/upload-artifact@v4
         with:
-          name: NexusGameBoosteer-apk
-          path: NexusGameBoosteer/app/build/outputs/apk/debug/app-debug.apk
+          name: NexusGameBooster-apk
+          path: proj/NexusGameBooster/app/build/outputs/apk/debug/app-debug.apk
